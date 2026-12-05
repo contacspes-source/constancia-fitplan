@@ -11,6 +11,12 @@ describe("RS-01 validarEjercicio", () => {
   it("acepta carga 0 (peso corporal) y descanso 0", () => {
     expect(validarEjercicio({ ...valido, carga_kg: 0, descanso_seg: 0 })).toEqual([]);
   });
+  it("valores límite válidos: series 1 y 50, día 1 y 7", () => {
+    expect(validarEjercicio({ ...valido, series: 1 })).toEqual([]);
+    expect(validarEjercicio({ ...valido, series: 50 })).toEqual([]);
+    expect(validarEjercicio({ ...valido, dia_semana: 1 })).toEqual([]);
+    expect(validarEjercicio({ ...valido, dia_semana: 7 })).toEqual([]);
+  });
   it("rechaza día fuera de 1..7", () => {
     expect(validarEjercicio({ ...valido, dia_semana: 8 })).toHaveLength(1);
     expect(validarEjercicio({ ...valido, dia_semana: 0 })).toHaveLength(1);
