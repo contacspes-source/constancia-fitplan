@@ -97,3 +97,14 @@ select set_config('request.jwt.claim.sub','11111111-1111-1111-1111-111111111111'
 select nombre, programados, completados, adherencia from adherencia_cartera(7);
 select nombre, programados, completados, adherencia from adherencia_cartera(30);
 reset role;
+
+set role authenticated;
+select set_config('request.jwt.claim.sub','22222222-2222-2222-2222-222222222222',false);
+\echo '-- T19 nutriologo ve la misma adherencia que el entrenador (regresion D3)'
+select nombre, programados, completados, adherencia from adherencia_cartera_validada(7);
+select set_config('request.jwt.claim.sub','44444444-4444-4444-4444-444444444444',false);
+\echo '-- T20 cliente sin cartera no obtiene filas de adherencia'
+select count(*) as filas from adherencia_cartera(7);
+\echo '-- T21 defecto: ventana de adherencia distinta de 7 o 30 dias'
+select * from adherencia_cartera_validada(15);
+reset role;

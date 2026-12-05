@@ -39,7 +39,8 @@ select set_config('request.jwt.claim.sub','66666666-6666-6666-6666-666666666666'
 insert into rutina (entrenador_id,nombre) values ('66666666-6666-6666-6666-666666666666','Ajena') returning id \gset
 select set_config('request.jwt.claim.sub','11111111-1111-1111-1111-111111111111',false);
 insert into asignacion (cliente_id,asignado_por,rutina_id,fecha_inicio,fecha_fin)
- values ('33333333-3333-3333-3333-333333333333','11111111-1111-1111-1111-111111111111',:id,'2027-05-01','2027-05-10');
+ values ('33333333-3333-3333-3333-333333333333','11111111-1111-1111-1111-111111111111',:id,'2027-05-01','2027-05-10')
+ returning 'ASIGNADA rutina ajena ' || rutina_id as resultado;
 \echo '-- T30 entrenador si borra su propia asignacion'
 insert into asignacion (cliente_id,asignado_por,rutina_id,fecha_inicio,fecha_fin)
  values ('33333333-3333-3333-3333-333333333333','11111111-1111-1111-1111-111111111111',1,'2027-05-01','2027-05-10') returning id \gset
